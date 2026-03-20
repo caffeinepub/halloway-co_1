@@ -1,0 +1,305 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.25rem;
+
+    /* Halloway & Co Brand Palette — OKLCH */
+    --background: 0.13 0 0;
+    --foreground: 0.96 0.012 75;
+    --card: 0.16 0 0;
+    --card-foreground: 0.96 0.012 75;
+    --popover: 0.18 0 0;
+    --popover-foreground: 0.96 0.012 75;
+    --primary: 0.73 0.14 85;
+    --primary-foreground: 0.13 0 0;
+    --secondary: 0.2 0 0;
+    --secondary-foreground: 0.96 0.012 75;
+    --muted: 0.2 0 0;
+    --muted-foreground: 0.65 0 0;
+    --accent: 0.73 0.14 85;
+    --accent-foreground: 0.13 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.25 0 0;
+    --input: 0.22 0 0;
+    --ring: 0.73 0.14 85;
+    --chart-1: 0.73 0.14 85;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.13 0 0;
+    --sidebar-foreground: 0.96 0.012 75;
+    --sidebar-primary: 0.73 0.14 85;
+    --sidebar-primary-foreground: 0.13 0 0;
+    --sidebar-accent: 0.2 0 0;
+    --sidebar-accent-foreground: 0.96 0.012 75;
+    --sidebar-border: 0.25 0 0;
+    --sidebar-ring: 0.73 0.14 85;
+
+    --gold: #d4af37;
+    --charcoal: #1a1a1a;
+    --ivory: #f8f1e9;
+    --deep-black: #111111;
+    --section-alt: #222222;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", sans-serif;
+    background-color: #1a1a1a;
+    color: #f8f1e9;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-serif {
+    font-family: "Playfair Display", serif;
+  }
+
+  .font-sans {
+    font-family: "Inter", sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    color: #d4af37;
+  }
+
+  .bg-charcoal {
+    background-color: #1a1a1a;
+  }
+
+  .bg-section-alt {
+    background-color: #222222;
+  }
+
+  .bg-deep-black {
+    background-color: #111111;
+  }
+
+  .border-gold {
+    border-color: #d4af37;
+  }
+
+  .text-ivory {
+    color: #f8f1e9;
+  }
+
+  /* ── FIX 3: Precise focus ring for inputs ── */
+  .input-gold-focus:focus {
+    outline: none;
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+  }
+
+  /* ── FIX 3: CTA link arrow — translateX instead of gap shift ── */
+  .cta-link .cta-arrow {
+    display: inline-block;
+    transition: transform 0.25s ease;
+  }
+  .cta-link:hover .cta-arrow {
+    transform: translateX(5px);
+  }
+
+  /* ── FIX 1: Editorial pull-quote typography ── */
+  .pull-quote-mark {
+    font-family: "Playfair Display", serif;
+    font-size: 7rem;
+    line-height: 0.6;
+    color: #d4af37;
+    opacity: 0.25;
+    user-select: none;
+    display: block;
+  }
+
+  /* ── Ghost numeral behind collection cards ── */
+  .collection-numeral {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(5rem, 12vw, 8rem);
+    font-weight: 700;
+    color: #d4af37;
+    opacity: 0.06;
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .gold-glow {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4), 0 0 40px
+      rgba(212, 175, 55, 0.2);
+  }
+
+  .gold-glow-sm {
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+  }
+
+  /* ── Scroll reveal ── */
+  .section-fade-in {
+    opacity: 0;
+    transform: translateY(2rem);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s
+      cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .section-fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Slide-in from left variant */
+  .fade-in-left {
+    opacity: 0;
+    transform: translateX(-2rem);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s
+      cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .fade-in-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Slide-in from right variant */
+  .fade-in-right {
+    opacity: 0;
+    transform: translateX(2rem);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s
+      cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .fade-in-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* ── Collection card hover ── */
+  .card-hover-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(17, 17, 17, 0.97) 0%,
+      rgba(17, 17, 17, 0.55) 45%,
+      transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+
+  .collection-card:hover .card-hover-overlay {
+    opacity: 1;
+  }
+
+  .collection-card:hover .card-overlay-content {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .card-overlay-content {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition: opacity 0.45s ease 0.05s, transform 0.45s ease 0.05s;
+  }
+
+  .collection-card img {
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .collection-card:hover img {
+    transform: scale(1.05);
+  }
+
+  /* ── Scroll indicator ── */
+  @keyframes scroll-bounce {
+    0%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.7;
+    }
+    50% {
+      transform: translateY(9px);
+      opacity: 0.3;
+    }
+  }
+
+  .scroll-bounce {
+    animation: scroll-bounce 2.2s ease-in-out infinite;
+  }
+
+  /* ── Hero fade-up ── */
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-up {
+    animation: fade-up 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-delay-200 {
+    animation-delay: 0.2s;
+    opacity: 0;
+  }
+  .animate-delay-400 {
+    animation-delay: 0.4s;
+    opacity: 0;
+  }
+  .animate-delay-600 {
+    animation-delay: 0.6s;
+    opacity: 0;
+  }
+  .animate-delay-800 {
+    animation-delay: 0.8s;
+    opacity: 0;
+  }
+
+  /* ── FIX 1: Section heading scale separator line ── */
+  .heading-rule {
+    display: inline-block;
+    width: 3rem;
+    height: 1px;
+    background-color: #d4af37;
+    opacity: 0.6;
+    vertical-align: middle;
+    margin-right: 0.75rem;
+  }
+
+  /* ── About image caption reveal ── */
+  .about-img-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem 1.5rem 1.5rem;
+    background: linear-gradient(
+      to top,
+      rgba(17, 17, 17, 0.9) 0%,
+      transparent 100%
+    );
+    transform: translateY(0.5rem);
+    opacity: 0;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .group:hover .about-img-caption {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
